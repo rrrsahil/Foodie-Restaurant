@@ -11,13 +11,16 @@ Explore the restaurant website and try its features directly in your browser.
 ## 📑 Table of Contents
 
 - [Overview](#-overview)
+- [Live Demo](#-live-demo)
 - [Features](#-features)
+- [Screenshots](#-screenshots)
 - [Technologies Used](#️-technologies-used)
 - [Project Structure](#-project-structure)
 - [Installation and Setup](#-installation-and-setup)
 - [How to Use](#️-how-to-use)
 - [Deployment on Render](#-deployment-on-render)
 - [Future Improvements](#-future-improvements)
+- [License](#-license)
 - [Author](#-author)
 
 ## 📌 Overview
@@ -144,6 +147,10 @@ Open **http://127.0.0.1:5000** in your browser.
 - Offers section on the home page
 - Password reset and login rate limiting
 - Live order status updates
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ## 👨‍💻 Author
 
