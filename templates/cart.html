@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Your cart | Foodie Restaurant{% endblock %}
+
+{% block extra_css %}
+<style>
+    .box { border-radius: 15px; padding: 28px; box-shadow: 0 5px 25px rgba(0,0,0,.08); }
+    #lines > div { flex-wrap: wrap; padding: 16px 0 !important; }
+    #lines > div span { font-weight: 600; }
+    #lines button { border-radius: 20px; min-width: 36px; }
+    .summary { background: #171717; color: #fff; }
+    .cart-page:has(#lines:empty) .checkout-btn { display: none; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5 cart-page">
+    <h1 class="fw-bold mb-4"><i class="bi bi-cart3 text-danger me-2"></i>Your
+        cart</h1>
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+            <div class="box">
+                <div id="lines"></div>
+                <a class="btn btn-link text-danger px-0 mt-3"
+                    href="{{ url_for('menu') }}">
+                    <i class="bi bi-plus-circle me-1"></i>Add more dishes
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="box summary">
+                <h4 class="fw-bold">Order summary</h4>
+                <p id="total" class="fs-4 fw-bold my-3"></p>
+                <p class="text-white-50">Cash on delivery or pay at
+                    restaurant.</p>
+                <a class="btn btn-danger rounded-pill w-100 checkout-btn"
+                    href="{{ url_for('checkout') }}">Checkout</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

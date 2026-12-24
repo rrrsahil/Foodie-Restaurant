@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}FAQ | Foodie Restaurant{% endblock %}
+
+{% block extra_css %}
+<style>
+    .accordion-item { border: 0; border-radius: 12px !important; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,.07); margin-bottom: 14px; }
+    .accordion-button { font-weight: 600; }
+    .accordion-button:not(.collapsed) { background: #fdecee; color: #c1121f; box-shadow: none; }
+    .help-box { background: #171717; color: #fff; border-radius: 15px; padding: 28px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">Frequently asked questions</h1>
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+            <div class="accordion" id="faq">
+                {% for question, answer in [
+                ('How do I pay?', 'Cash on delivery or at the restaurant.'),
+                ('When are you open?',
+                'Weekdays 10 AM to 10 PM, weekends 11 AM to 11 PM.'),
+                ('Is my table confirmed immediately?',
+                'No, we call you to confirm.'),
+                ('Can I pick up my order?',
+                'Yes, choose Pickup on the checkout page.'),
+                ('How do I check my order status?',
+                'Login and open My orders from your profile.')
+                ] %}
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#q{{ loop.index }}">
+                            {{ question }}
+                        </button>
+                    </h2>
+                    <div id="q{{ loop.index }}"
+                        class="accordion-collapse collapse"
+                        data-bs-parent="#faq">
+                        <div class="accordion-body text-muted">{{ answer
+                            }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="help-box">
+                <h4 class="fw-bold">Still have a question?</h4>
+                <p class="text-white-50">Send us a message.</p>
+                <a class="btn btn-danger rounded-pill px-4"
+                    href="{{ url_for('contact') }}">Contact us</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

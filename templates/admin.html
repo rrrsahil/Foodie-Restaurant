@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard | Foodie Restaurant{% endblock %}
+
+{% block extra_css %}
+<style>
+    .box { border-radius: 14px; padding: 20px; box-shadow: 0 4px 18px rgba(0,0,0,.07); background: #fff; }
+    .stat i { font-size: 30px; color: #e63946; }
+    .stat b { font-size: 28px; display: block; }
+    .nav-pills .nav-link { margin: 0; }
+    .nav-pills .nav-link.active { background: #e63946; color: #fff; }
+    .thumb { width: 90px; height: 90px; object-fit: cover; border-radius: 10px; }
+</style>
+{% endblock %}
+
+{% macro dish_form(d=none) %}
+<form method="POST"
+    action="{{ url_for('save_dish', did=d.id) if d else url_for('save_dish') }}"
+    class="box mb-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="d-flex flex-column flex-md-row gap-3">
+        {% if d %}<img src="{{ d.image }}" alt="{{ d.name }}" class="thumb">{%
+        endif %}
+        <div class="row g-2 flex-grow-1">
+            <label class="col-md-5">Name<input class="form-control" name="name"
+                    value="{{ d.name if d }}" required></label>
+            <label class="col-md-4">Category<input class="form-control"
+                    name="category" value="{{ d.category if d }}"
+                    required></label>
+            <label class="col-md-3">Price (₹)<input class="form-control"
+                    type="number" name="price" min="1" max="99999"
+                    value="{{ d.price if d }}" required></label>
+            <label class="col-12">Image link (https)<input class="form-control"
+                    type="url" name="image" value="{{ d.image if d }}"
+                    required></label>
+            <label class="col-12">Description<input class="form-control"
+                    name="description" value="{{ d.description if d }}"></label>
+            <div class="col-12 d-flex align-items-center gap-3">
+                <label class="me-auto"><input type="checkbox"
+                        class="form-check-input me-1" name="available" {{
+                        'checked' if not d or d.available }}>Available</label>
+                {% if d %}<button class="btn btn-outline-danger btn-sm"
+                    name="action" value="delete"
+                    formnovalidate>Delete</button>{% endif %}
+                <button class="btn btn-danger btn-sm px-4">{{ 'Save' if d else
+                    'Add dish' }}</button>
+            </div>
+        </div>
+    </div>
+</form>
+{% endmacro %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">Admin dashboard</h1>
+
+    <div class="row g-3 mb-4">
+        {% for label, items, icon in [('Orders', orders, 'bi-receipt'),
+        ('Reservations', reservations, 'bi-calendar-check'),
+        ('Messages', messages, 'bi-envelope'), ('Dishes', dishes,
+        'bi-egg-fried')] %}
+        <div class="col-6 col-lg-3">
+            <div class="box stat"><i class="bi {{ icon }}"></i><b>{{
+                    items|length }}</b>{{ label }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <ul class="nav nav-pills gap-2 mb-4">
+        {% for id in ['orders', 'reservations', 'messages', 'dishes'] %}
+        <li class="nav-item">
+            <button class="nav-link {{ 'active' if loop.first }}"
+                data-bs-toggle="pill" data-bs-target="#{{ id }}"
+                type="button">{{ id|capitalize }}</button>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane active show" id="orders">
+            {% for o in orders %}
+            <div class="box mb-3">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-4"><h5 class="fw-bold mb-1">Order #{{
+                            o.id }}</h5>{{ o.name }}<br>{{ o.phone }}<br><span
+                            class="text-muted">{{ o.mode }} {{ o.address
+                            }}</span></div>
+                    <div class="col-md-4">{% for i in o["items"]|fromjson
+                        %}<div>{{ i[0] }} × {{ i[1] }}</div>{% endfor %}<b
+                            class="text-danger">₹{{ o.total }}</b></div>
+                    <form method="POST"
+                        action="{{ url_for('set_status', oid=o.id) }}"
+                        class="col-md-4 d-flex gap-2">
+                        <input type="hidden" name="csrf_token"
+                            value="{{ csrf_token() }}">
+                        <select name="status" class="form-select"
+                            aria-label="Order status">
+                            {% for s in statuses %}<option {{ 'selected' if s ==
+                                o.status }}>{{ s }}</option>{% endfor %}
+                        </select>
+                        <button class="btn btn-danger">Update</button>
+                    </form>
+                </div>
+            </div>
+            {% else %}<p class="text-muted">No orders yet.</p>{% endfor %}
+        </div>
+
+        <div class="tab-pane" id="reservations">
+            <div class="box table-responsive">
+                <table class="table mb-0">
+                    <tr><th>Date</th><th>Time</th><th>Name</th><th>Phone</th><th>Guests</th></tr>
+                    {% for r in reservations %}
+                    <tr><td>{{ r.day }}</td><td>{{ r.time }}</td><td>{{ r.name
+                            }}</td><td>{{ r.phone }}</td><td>{{ r.guests
+                            }}</td></tr>
+                    {% else %}<tr><td colspan="5">No reservations
+                            yet.</td></tr>{% endfor %}
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-pane" id="messages">
+            {% for m in messages %}
+            <div class="box mb-3">
+                <h5 class="fw-bold">{{ m.name }} <span
+                        class="badge bg-danger">{{ m.service }}</span></h5>
+                <div class="text-muted text-break">{{ m.email }} {{ m.phone
+                    }}</div>
+                <b>{{ m.subject }}</b><p class="mb-0 text-break">{{ m.message
+                    }}</p>
+            </div>
+            {% else %}<p class="text-muted">No messages yet.</p>{% endfor %}
+        </div>
+
+        <div class="tab-pane" id="dishes">
+            <h4 class="fw-bold">Add a new dish</h4>
+            {{ dish_form() }}
+            <h4 class="fw-bold mt-4">All dishes</h4>
+            {% for d in dishes %}{{ dish_form(d) }}{% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Save/Update ke baad wahi tab khula rahe
+document.querySelectorAll('[data-bs-toggle="pill"]').forEach(b => {
+    b.addEventListener('shown.bs.tab', () => sessionStorage.setItem('adminTab', b.dataset.bsTarget));
+    if (b.dataset.bsTarget === sessionStorage.getItem('adminTab')) bootstrap.Tab.getOrCreateInstance(b).show();
+});
+</script>
+{% endblock %}

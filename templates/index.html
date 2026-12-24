@@ -1,0 +1,461 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | Foodie Restaurant{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .hero {
+        min-height: 620px;
+        display: flex;
+        align-items: center;
+        background:
+            linear-gradient(90deg, rgba(0,0,0,0.85), rgba(0,0,0,0.35)),
+            url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1800")
+            center/cover no-repeat;
+        color: white;
+    }
+
+    .hero-content {
+        max-width: 650px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 6vw, 65px);
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .hero h1 span {
+        color: #ff6b35;
+    }
+
+    .hero p {
+        font-size: 17px;
+        line-height: 1.8;
+        color: #eee;
+        margin: 20px 0 30px;
+    }
+
+    .primary-btn {
+        background: #e63946;
+        color: white;
+        padding: 13px 28px;
+        border-radius: 30px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .primary-btn:hover {
+        background: #c1121f;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .secondary-btn {
+        color: white;
+        border: 2px solid white;
+        padding: 11px 27px;
+        border-radius: 30px;
+        text-decoration: none;
+        display: inline-block;
+        margin-left: 10px;
+        transition: 0.3s;
+    }
+
+    .secondary-btn:hover {
+        background: white;
+        color: #222;
+    }
+
+    /* Common Sections */
+    .section-padding {
+        padding: 80px 0;
+    }
+
+    .section-heading {
+        font-size: 36px;
+        font-weight: 800;
+        color: #222;
+    }
+
+    .section-subtitle {
+        color: #777;
+        margin-top: 10px;
+    }
+
+    .highlight {
+        color: #e63946;
+    }
+
+    /* Features */
+    .feature-card {
+        background: white;
+        padding: 30px 20px;
+        border-radius: 15px;
+        text-align: center;
+        height: 100%;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        transition: 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .feature-icon {
+        font-size: 40px;
+        color: #e63946;
+        margin-bottom: 15px;
+    }
+
+    .feature-card h5 {
+        font-weight: 700;
+    }
+
+    /* Menu Cards */
+    .menu-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        height: 100%;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-7px);
+    }
+
+    .menu-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .menu-card .card-body {
+        padding: 22px;
+    }
+
+    .menu-card h5 {
+        font-weight: 700;
+    }
+
+    .food-price {
+        color: #e63946;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    /* About Section */
+    .about-img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+
+    /* CTA */
+    .cta-section {
+        background: #e63946;
+        color: white;
+        padding: 65px 20px;
+        text-align: center;
+    }
+
+    .cta-section h2 {
+        font-size: 36px;
+        font-weight: 800;
+    }
+
+    .cta-btn {
+        display: inline-block;
+        background: white;
+        color: #e63946;
+        text-decoration: none;
+        padding: 13px 30px;
+        border-radius: 30px;
+        font-weight: 700;
+        margin-top: 15px;
+    }
+
+    .cta-btn:hover {
+        background: #222;
+        color: white;
+    }
+
+    @media(max-width: 768px) {
+        .hero {
+            min-height: 520px;
+            text-align: center;
+        }
+
+        .hero p {
+            font-size: 15px;
+        }
+
+        .secondary-btn {
+            margin: 12px 0 0;
+        }
+
+        .section-padding {
+            padding: 55px 0;
+        }
+
+        .section-heading {
+            font-size: 29px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+
+            <span class="badge bg-danger mb-3 p-2">
+                Welcome to Foodie Restaurant
+            </span>
+
+            <h1>
+                Enjoy Delicious Food
+                <span>Every Day</span>
+            </h1>
+
+            <p>
+                Experience delicious meals prepared with fresh ingredients,
+                authentic flavours and passion. Enjoy every bite with us.
+            </p>
+
+            <a href="{{ url_for('menu') }}" class="primary-btn">
+                Explore Menu <i class="bi bi-arrow-right"></i>
+            </a>
+
+            <a href="{{ url_for('contact') }}" class="secondary-btn">
+                Contact Us
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Features Section -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="section-heading">
+                Why Choose <span class="highlight">Us?</span>
+            </h2>
+            <p class="section-subtitle">
+                We serve quality, taste and happiness on every plate.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-egg-fried"></i>
+                    </div>
+                    <h5>Fresh Food</h5>
+                    <p class="text-muted">
+                        We prepare our dishes using fresh and quality ingredients.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-award"></i>
+                    </div>
+                    <h5>Expert Chefs</h5>
+                    <p class="text-muted">
+                        Our chefs prepare delicious meals with care and experience.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-truck"></i>
+                    </div>
+                    <h5>Fast Service</h5>
+                    <p class="text-muted">
+                        Enjoy convenient and friendly service every time.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Popular Menu Section -->
+<section class="section-padding bg-light">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="section-heading">
+                Our Popular <span class="highlight">Dishes</span>
+            </h2>
+            <p class="section-subtitle">
+                Discover some of our customer favourites.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Food 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card menu-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800"
+                        alt="Delicious Pizza"
+                    >
+
+                    <div class="card-body">
+                        <h5>Cheese Pizza</h5>
+                        <p class="text-muted">
+                            Freshly baked pizza with cheese and delicious toppings.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="food-price">₹249</span>
+                            <a href="{{ url_for('menu') }}" class="btn btn-danger rounded-pill">
+                                View Menu
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card menu-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800"
+                        alt="Delicious Burger"
+                    >
+
+                    <div class="card-body">
+                        <h5>Classic Burger</h5>
+                        <p class="text-muted">
+                            A juicy burger with fresh vegetables and tasty sauce.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="food-price">₹149</span>
+                            <a href="{{ url_for('menu') }}" class="btn btn-danger rounded-pill">
+                                View Menu
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card menu-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800"
+                        alt="Fresh Italian Pizza"
+                    >
+
+                    <div class="card-body">
+                        <h5>Italian Pizza</h5>
+                        <p class="text-muted">
+                            A delicious combination of Italian flavours and cheese.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="food-price">₹299</span>
+                            <a href="{{ url_for('menu') }}" class="btn btn-danger rounded-pill">
+                                View Menu
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{{ url_for('menu') }}" class="primary-btn">
+                View Full Menu <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- About Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <img
+                    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000"
+                    alt="Restaurant dining experience"
+                    class="about-img"
+                >
+            </div>
+
+            <div class="col-lg-6">
+
+                <span class="highlight fw-bold">ABOUT OUR RESTAURANT</span>
+
+                <h2 class="section-heading mt-2">
+                    Good Food, Great <span class="highlight">Memories</span>
+                </h2>
+
+                <p class="text-muted mt-3">
+                    At Foodie Restaurant, we believe that food brings people
+                    together. Our goal is to provide delicious meals, a
+                    welcoming atmosphere and a memorable dining experience.
+                </p>
+
+                <p class="text-muted">
+                    From carefully selected ingredients to freshly prepared
+                    dishes, every detail matters to us.
+                </p>
+
+                <a href="{{ url_for('about') }}" class="primary-btn mt-2">
+                    Learn More <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Call To Action -->
+<section class="cta-section">
+    <div class="container">
+
+        <h2>Ready to Enjoy Delicious Food?</h2>
+
+        <p class="mt-3">
+            Visit us today and experience great food with great hospitality.
+        </p>
+
+        <a href="{{ url_for('contact') }}" class="cta-btn">
+            Contact Us <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

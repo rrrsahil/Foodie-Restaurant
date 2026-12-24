@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set heading = 'Register' if register else 'Login' %}
+{% block title %}{{ heading }} | Foodie Restaurant{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4 align-items-stretch">
+        <div class="col-md-6">
+            <div class="p-4 rounded-4 shadow-sm h-100">
+                <h1 class="fw-bold mb-4">{{ heading }}</h1>
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    {% if register %}
+                    <label class="form-label w-100">Name<input class="form-control" name="name" required></label>
+                    {% endif %}
+                    <label class="form-label w-100">Email<input class="form-control" type="email" name="email" required></label>
+                    <label class="form-label w-100">Password<input class="form-control" type="password" name="password" minlength="8" required></label>
+                    <button class="btn btn-danger rounded-pill px-4 mt-2">
+                        {{ 'Create account' if register else 'Login' }}
+                    </button>
+                </form>
+                <a class="d-block mt-3 text-danger" href="{{ url_for('signin' if register else 'register') }}">
+                    {{ 'I already have an account' if register else 'Create an account' }}
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="rounded-4 h-100 d-flex flex-column justify-content-end p-4 text-white"
+                 style="min-height:380px; background:linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.85)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000') center/cover;">
+                <h3 class="fw-bold">Welcome to Foodie</h3>
+                <p class="mb-2"><i class="bi bi-bag-check-fill me-2"></i>Order your favourite dishes</p>
+                <p class="mb-0"><i class="bi bi-clock-history me-2"></i>Track your order status</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

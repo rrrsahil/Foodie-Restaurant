@@ -1,0 +1,201 @@
+
+{% extends "base.html" %}
+
+{% block title %}About Us | Foodie Restaurant{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-hero {
+        background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600") center/cover;
+        padding: 100px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    .about-hero h1 {
+        font-size: 48px;
+        font-weight: 800;
+    }
+
+    .about-section {
+        padding: 80px 0;
+    }
+
+    .about-image {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+
+    .section-title {
+        font-weight: 800;
+        font-size: 36px;
+    }
+
+    .highlight {
+        color: #e63946;
+    }
+
+    .about-feature {
+        padding: 25px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.06);
+        height: 100%;
+    }
+
+    .about-feature i {
+        font-size: 35px;
+        color: #e63946;
+    }
+
+    .about-feature h5 {
+        font-weight: 700;
+        margin-top: 15px;
+    }
+
+    @media(max-width:768px) {
+        .about-hero h1 {
+            font-size: 35px;
+        }
+
+        .about-section {
+            padding: 50px 0;
+        }
+
+        .about-image {
+            height: 300px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- About Hero -->
+<section class="about-hero">
+    <div class="container">
+        <h1>About <span class="highlight">Us</span></h1>
+        <p class="mb-0">Discover our story, passion and love for food.</p>
+    </div>
+</section>
+
+<!-- Our Story -->
+<section class="about-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <img
+                    src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1000"
+                    alt="Restaurant interior"
+                    class="about-image">
+            </div>
+
+            <div class="col-lg-6">
+                <span class="highlight fw-bold">OUR STORY</span>
+
+                <h2 class="section-title mt-2">
+                    We Serve Food With
+                    <span class="highlight">Love</span>
+                </h2>
+
+                <p class="text-muted mt-3">
+                    Welcome to Foodie Restaurant, where delicious food
+                    meets warm hospitality.
+                </p>
+
+                <p class="text-muted">
+                    We believe that every meal should be a memorable
+                    experience. Our focus is on fresh ingredients,
+                    quality preparation and customer satisfaction.
+                </p>
+
+                <p class="text-muted">
+                    Whether you are visiting with family, friends or
+                    colleagues, we aim to make every visit special.
+                </p>
+
+                <a href="{{ url_for('menu') }}"
+                    class="btn btn-danger rounded-pill px-4 mt-2">
+                    Explore Our Menu
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Our Values -->
+<section class="about-section bg-light">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="section-title">
+                What Makes Us <span class="highlight">Special?</span>
+            </h2>
+            <p class="text-muted">
+                Our values guide everything we do.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="about-feature text-center">
+                    <i class="bi bi-flower1"></i>
+                    <h5>Fresh Ingredients</h5>
+                    <p class="text-muted">
+                        We focus on fresh and quality ingredients
+                        for our dishes.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="about-feature text-center">
+                    <i class="bi bi-person-check"></i>
+                    <h5>Customer First</h5>
+                    <p class="text-muted">
+                        Customer satisfaction is important
+                        in everything we do.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="about-feature text-center">
+                    <i class="bi bi-heart"></i>
+                    <h5>Made With Love</h5>
+                    <p class="text-muted">
+                        Every dish is prepared with attention
+                        and care.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Closing Section -->
+<section class="about-section text-center">
+    <div class="container">
+        <h2 class="section-title">
+            Good Food Brings People <span class="highlight">Together</span>
+        </h2>
+
+        <p class="text-muted mt-3">
+            We look forward to welcoming you to Foodie Restaurant.
+        </p>
+
+        <a href="{{ url_for('contact') }}"
+            class="btn btn-danger rounded-pill px-4 mt-3">
+            Get In Touch
+        </a>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% set is_admin = current_user.admin %}
+{% block title %}{{ 'Admin profile' if is_admin else 'My profile' }} | Foodie
+Restaurant{% endblock %}
+
+{% block extra_css %}
+<style>
+    .box { border-radius: 15px; padding: 28px; box-shadow: 0 5px 25px rgba(0,0,0,.08); height: 100%; }
+    .admin-box { background: #171717; color: #fff; }
+    .quick { display: block; color: #222; text-decoration: none; }
+    .quick i { font-size: 34px; color: #e63946; }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if is_admin %}
+{% set links = [('admin','bi-speedometer2','Dashboard'),
+('menu','bi-egg-fried','View menu'),
+('gallery','bi-images','View gallery')] %}
+{% else %}
+{% set links = [('orders','bi-receipt','My orders'),
+('menu','bi-egg-fried','Order food'),
+('reservation','bi-calendar-check','Book a table'),
+('cart','bi-cart3','My cart')] %}
+{% endif %}
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">{{ 'Admin profile' if is_admin else 'My profile'
+        }}</h1>
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="box text-center {{ 'admin-box' if is_admin }}">
+                <i
+                    class="bi {{ 'bi-shield-lock-fill' if is_admin else 'bi-person-circle' }} display-3 text-danger"></i>
+                <h4 class="fw-bold mt-2">{{ current_user.name }}</h4>
+                <p class="text-break">{{ current_user.email }}</p>
+                <span class="badge bg-danger">{{ 'Administrator' if is_admin
+                    else 'Customer' }}</span>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="row g-4">
+                {% for page, icon, label in links %}
+                <div class="col-sm-6">
+                    <a class="box quick text-center" href="{{ url_for(page) }}">
+                        <i class="bi {{ icon }}"></i>
+                        <h5 class="fw-bold mt-2 mb-0">{{ label }}</h5>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

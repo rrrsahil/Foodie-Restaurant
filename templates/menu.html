@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block title %}Our Menu | Foodie Restaurant{% endblock %}
+
+{% block extra_css %}
+<style>
+    .menu-hero {
+        background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+        url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1600") center/cover;
+        padding: 100px 20px;
+        color: white;
+        text-align: center;
+    }
+
+    .menu-hero h1 {
+        font-size: 48px;
+        font-weight: 800;
+    }
+
+    .menu-section {
+        padding: 75px 0;
+    }
+
+    .menu-card {
+        height: 100%;
+        border: none;
+        overflow: hidden;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.07);
+        transition: .3s;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-7px);
+    }
+
+    .menu-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .menu-card .card-body {
+        padding: 22px;
+    }
+
+    .menu-card h5 {
+        font-weight: 700;
+    }
+
+    .food-price {
+        color: #e63946;
+        font-size: 21px;
+        font-weight: 700;
+    }
+
+    .menu-category {
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 30px;
+    }
+
+    .category-icon {
+        color: #e63946;
+    }
+
+    @media(max-width:768px) {
+        .menu-hero h1 {
+            font-size: 35px;
+        }
+
+        .menu-section {
+            padding: 50px 0;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Menu Hero -->
+<section class="menu-hero">
+    <div class="container">
+        <h1>Our <span style="color:#ff6b35;">Menu</span></h1>
+        <p class="mb-0">
+            Explore delicious dishes prepared with fresh ingredients.
+        </p>
+    </div>
+</section>
+
+<section class="menu-section"><div class="container">
+<div class="row g-2 mb-4"><div class="col-md-8"><input id="search" class="form-control" placeholder="Search dishes" aria-label="Search dishes"></div>
+<div class="col-md-4"><select id="cat" class="form-select" aria-label="Category"><option value="">All categories</option>{% for c in dishes|map(attribute='category')|unique %}<option>{{c}}</option>{% endfor %}</select></div></div>
+<div class="row g-4">{% for d in dishes %}
+<div class="col-lg-4 col-md-6 dish" data-name="{{d.name|lower}}" data-cat="{{d.category}}"><div class="card menu-card">
+<img src="{{d.image}}" alt="{{d.name}}" loading="lazy"><div class="card-body"><h5>{{d.name}}</h5><p class="text-muted">{{d.description}}</p>
+<div class="d-flex justify-content-between align-items-center"><span class="food-price">₹{{d.price}}</span>
+<button class="btn btn-danger rounded-pill add" data-id="{{d.id}}" data-name="{{d.name}}" data-price="{{d.price}}" {{'' if d.available else 'disabled'}}>{{'Add to cart' if d.available else 'Unavailable'}}</button></div></div></div></div>
+{% endfor %}</div><p id="none" class="text-center text-muted" hidden>No dishes match your search.</p></div></section>
+<!-- Menu CTA -->
+<section class="py-5 text-center text-white" style="background:#e63946;">
+    <div class="container">
+        <h2 class="fw-bold">Want to Know More?</h2>
+        <p>Contact us for food enquiries and reservations.</p>
+        <a href="{{ url_for('contact') }}"
+            class="btn btn-light text-danger rounded-pill px-4 fw-bold">
+            Contact Us
+        </a>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,277 @@
+
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Foodie Restaurant{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-hero {
+        background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600") center/cover;
+        padding: 100px 20px;
+        color: white;
+        text-align: center;
+    }
+
+    .contact-hero h1 {
+        font-size: 48px;
+        font-weight: 800;
+    }
+
+    .contact-section {
+        padding: 75px 0;
+    }
+
+    .contact-info {
+        background: #171717;
+        color: white;
+        padding: 35px;
+        border-radius: 15px;
+        height: 100%;
+    }
+
+    .contact-info h3 {
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .info-item {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .info-item i {
+        color: #ff6b35;
+        font-size: 23px;
+    }
+
+    .info-item h6 {
+        font-weight: 700;
+    }
+
+    .contact-form {
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 5px 30px rgba(0,0,0,.08);
+    }
+
+    .contact-form h3 {
+        font-weight: 800;
+        margin-bottom: 25px;
+    }
+
+    .form-control,
+    .form-select {
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #e63946;
+        box-shadow: 0 0 0 .2rem rgba(230,57,70,.12);
+    }
+
+    .submit-btn {
+        background: #e63946;
+        color: white;
+        border: none;
+        padding: 13px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    .submit-btn:hover {
+        background: #c1121f;
+    }
+
+    @media(max-width:768px) {
+        .contact-hero h1 {
+            font-size: 35px;
+        }
+
+        .contact-section {
+            padding: 50px 0;
+        }
+
+        .contact-info,
+        .contact-form {
+            padding: 25px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Contact Hero -->
+<section class="contact-hero">
+    <div class="container">
+        <h1>Contact <span style="color:#ff6b35;">Us</span></h1>
+        <p class="mb-0">
+            We would love to hear from you. Get in touch with us.
+        </p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- Contact Information -->
+            <div class="col-lg-5">
+                <div class="contact-info">
+
+                    <h3>Get In Touch</h3>
+
+                    <p class="text-white-50 mb-4">
+                        Have a question, reservation request or feedback?
+                        Send us a message.
+                    </p>
+
+                    <div class="info-item">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <div>
+                            <h6>Our Location</h6>
+                            <p class="text-white-50 mb-0">
+                                Your Restaurant Address, Gujarat, India
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <div>
+                            <h6>Phone Number</h6>
+                            <p class="text-white-50 mb-0">
+                                +91 98765 43210
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="bi bi-envelope-fill"></i>
+                        <div>
+                            <h6>Email Address</h6>
+                            <p class="text-white-50 mb-0">
+                                info@foodie.com
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="bi bi-clock-fill"></i>
+                        <div>
+                            <h6>Opening Hours</h6>
+                            <p class="text-white-50 mb-0">
+                                Monday - Friday: 10 AM - 10 PM
+                            </p>
+                            <p class="text-white-50 mb-0">
+                                Saturday - Sunday: 11 AM - 11 PM
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-7">
+                <div class="contact-form">
+
+                    <h3>Send Us A Message</h3>
+
+                    <form action="{{ url_for('contact') }}" method="POST"><input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name *</label>
+                                <input
+                                    type="text"
+                                    name="fullName"
+                                    class="form-control"
+                                    placeholder="Enter your name"
+                                    required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address
+                                    *</label>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="Enter your email"
+                                    required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number</label>
+                                <input
+                                    type="tel"
+                                    name="phone"
+                                    class="form-control"
+                                    placeholder="Enter your phone number">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Select Subject
+                                    *</label>
+                                <select name="service" class="form-select"
+                                    required>
+                                    <option value selected disabled>Select an
+                                        option</option>
+                                    <option value="Table Reservation">Table
+                                        Reservation</option>
+                                    <option value="Food Enquiry">Food
+                                        Enquiry</option>
+                                    <option value="Catering">Catering</option>
+                                    <option value="Feedback">Feedback</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Subject</label>
+                                <input
+                                    type="text"
+                                    name="subject"
+                                    class="form-control"
+                                    placeholder="Enter subject">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Your Message *</label>
+                                <textarea
+                                    name="message"
+                                    class="form-control"
+                                    rows="5"
+                                    placeholder="Write your message here..."
+                                    required></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="submit-btn">
+                                    Send Message
+                                    <i class="bi bi-send-fill ms-2"></i>
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
