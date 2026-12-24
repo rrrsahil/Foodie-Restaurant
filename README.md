@@ -2,6 +2,12 @@
 
 A responsive **restaurant website** built with Python Flask, featuring online ordering, table reservations, customer accounts and an **Admin Dashboard**.
 
+## 🌐 Live Demo
+
+🚀 **Visit Website:** [Foodie Restaurant](https://foodie-restaurant-lxg4.onrender.com/)
+
+Explore the restaurant website and try its features directly in your browser.
+
 ## 📑 Table of Contents
 
 - [Overview](#-overview)
@@ -31,6 +37,17 @@ Customers can browse the menu, add dishes to their cart, place **Delivery** or *
 - 🛡️ **Security:** Password hashing, CSRF protection and protected admin routes.
 - 📱 **Responsive Design:** Works on mobile, tablet and desktop.
 
+## 📸 Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Table Reservation
+![Reservation Page](screenshots/reservation.png)
+
+### Contact Page
+![Contact Page](screenshots/contact.png)
+
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
@@ -49,6 +66,12 @@ Customers can browse the menu, add dishes to their cart, place **Delivery** or *
 ```text
 Foodie-Restaurant/
 │
+├── screenshots/
+├── home.png
+├── menu.png
+├── cart.png
+├── reservation.png
+└── admin-dashboard.png
 ├── app.py              # Routes and database models
 ├── seed.json           # Starting menu data
 ├── requirements.txt    # Python dependencies
