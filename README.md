@@ -43,13 +43,13 @@ Customers can browse the menu, add dishes to their cart, place **Delivery** or *
 ## 📸 Screenshots
 
 ### Home Page
-![Home Page](screenshots/home.png)
+![Home Page](screenshot/home.png)
 
 ### Table Reservation
-![Reservation Page](screenshots/reservation.png)
+![Reservation Page](screenshot/reservation.png)
 
 ### Contact Page
-![Contact Page](screenshots/contact.png)
+![Contact Page](screenshot/contact.png)
 
 ## 🛠️ Technologies Used
 
